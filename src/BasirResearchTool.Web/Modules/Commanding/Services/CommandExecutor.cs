@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text;
 using BasirResearchTool.Web.Modules.Commanding.Models;
 using Microsoft.Extensions.Options;
 

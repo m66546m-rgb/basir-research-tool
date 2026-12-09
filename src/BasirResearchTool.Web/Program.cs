@@ -1,5 +1,6 @@
 using BasirResearchTool.Core.Events;
 using BasirResearchTool.Core.Modules;
+using BasirResearchTool.Web.Modules.Commanding.Dto;
 using BasirResearchTool.Web.Modules.Commanding.Services;
 using BasirResearchTool.Web.Modules.RealTime;
 using Microsoft.AspNetCore.SignalR;
@@ -26,9 +27,6 @@ foreach (var m in loadedModules)
     builder.Logging.LogInformation("[Module] Loaded: {Name}", m.Name);
 }
 
-// --- سرویس پس‌زمینه‌ی پردازش صف دستورات ---
-builder.Services.AddHostedService<CommandQueueProcessor>();
-
 var app = builder.Build();
 
 // --- pipeline ---
@@ -51,8 +49,8 @@ app.MapRazorPages();
 app.MapHub<BridgeHub>("/bridge");
 
 // --- endpoint API سبک برای ارسال دستور از سمت «چت» (مثلاً وب‌هوک از دستیار) ---
-app.MapPost("/api/command", async (Commanding.Services.CommandQueue queue,
-                                   Commanding.Dto.SubmitCommandRequest req,
+app.MapPost("/api/command", async (CommandQueue queue,
+                                   SubmitCommandRequest req,
                                    System.Threading.CancellationToken ct) =>
 {
     var id = queue.Enqueue(req.Text, BasirResearchTool.Web.Modules.Commanding.Models.CommandSource.Chat, req.GoalId);
