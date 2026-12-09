@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>BasirResearchTool.Web</RootNamespace>
+    <AssemblyName>BasirResearchTool.Web</AssemblyName>
+    <UserSecretsId>basir-research-tool-0000-0000-0000-000000000001</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BasirResearchTool.Core\BasirResearchTool.Core.csproj" />
+  </ItemGroup>
+
+</Project>

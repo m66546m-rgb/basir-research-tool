@@ -1,0 +1,18 @@
+@page
+@model BasirResearchTool.Web.Pages.ErrorModel
+@{
+    ViewData["Title"] = "خطا";
+}
+
+<section class="hero">
+    <h1>خطا</h1>
+    <p class="muted">هنگام پردازش درخواست خطایی رخ داد.</p>
+</section>
+
+<section class="card">
+    @if (Model.ShowRequestId)
+    {
+        <p><strong>شناسه‌ی درخواست:</strong> <code>@Model.RequestId</code></p>
+    }
+    <p class="muted small">در محیط توسعه، جزئیات بیشتر در لاگ سرور قابل مشاهده است.</p>
+</section>

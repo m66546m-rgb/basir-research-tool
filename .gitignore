@@ -1,0 +1,42 @@
+## .NET
+*.user
+*.suo
+*.userprefs
+*.cache
+*.dll
+*.pdb
+*.exe
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]uild/
+artifacts/
+[Tt]est[Rr]esult*/
+
+## Visual Studio
+.vs/
+*.vspscc
+*.vssscc
+
+## JetBrains Rider
+.idea/
+
+## VS Code
+.vscode/
+
+## Logs
+*.log
+logs/
+
+## User secrets
+secrets.json
+appsettings.*.Local.json
+.env
+.env.*
+
+## OS
+.DS_Store
+Thumbs.db

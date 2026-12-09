@@ -1,0 +1,51 @@
+@page
+@model BasirResearchTool.Web.Pages.CommandsModel
+@{
+    ViewData["Title"] = "دستورات";
+}
+
+<section class="hero">
+    <h1>تاریخچه و ارسال دستور</h1>
+    <p class="muted">دستورات از هر دو منبع (چت و صفحه‌ی وب) در یک صف مرکزی قرار می‌گیرند، اجرا می‌شوند و
+        وضعیت اجرا همزمان به همه پخش می‌شود.</p>
+</section>
+
+<section class="card">
+    <div class="card__header"><h2>ارسال دستور جدید</h2></div>
+    <form method="post" class="form">
+        <div class="form-row">
+            <label asp-for="Input.Text">متن دستور</label>
+            <input asp-for="Input.Text" type="text" required placeholder="مثلاً: echo hello" />
+        </div>
+        <button class="btn btn--primary" type="submit">ثبت در صف</button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="notice">@Model.Message</div>
+    }
+</section>
+
+<section class="card">
+    <div class="card__header">
+        <h2>تاریخچه‌ی دستورات</h2>
+        <span class="muted small">@Model.Commands.Count مورد</span>
+    </div>
+    <div class="cmd-list" id="allCommands">
+        @if (Model.Commands.Count == 0)
+        {
+            <div class="muted empty">هنوز دستوری ثبت نشده است.</div>
+        }
+        else
+        {
+            @foreach (var cmd in Model.Commands)
+            {
+                <div class="cmd-row" data-id="@cmd.Id">
+                    <span class="badge badge--@(cmd.Status.ToString().ToLower())">@cmd.Status</span>
+                    <code class="cmd-row__text">@cmd.Text</code>
+                    <span class="muted cmd-row__time">@cmd.QueuedAt.ToString("HH:mm:ss")</span>
+                </div>
+            }
+        }
+    </div>
+</section>

@@ -1,0 +1,76 @@
+@page
+@model BasirResearchTool.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "داشبورد";
+}
+
+<section class="hero">
+    <h1>داشبورد بصیر</h1>
+    <p class="muted">نمای کلی از وضعیت پل دوسویه، اتصال‌ها، دستورات اخیر و ماژول‌های بارگذاری‌شده.</p>
+</section>
+
+<section class="grid grid--4">
+    <div class="card stat">
+        <div class="stat__label">وضعیت سیستم</div>
+        <div class="stat__value">
+            <span class="badge @(Model.IsSystemConnected ? "badge--green" : "badge--amber")">
+                @(Model.IsSystemConnected ? "متصل" : "قطع")
+            </span>
+        </div>
+        <div class="stat__sub muted">@(Model.SystemConnectedAt?.ToString("HH:mm:ss") ?? "—")</div>
+    </div>
+
+    <div class="card stat">
+        <div class="stat__label">تعداد بیننده</div>
+        <div class="stat__value">@Model.ViewerCount</div>
+        <div class="stat__sub muted">فعلی</div>
+    </div>
+
+    <div class="card stat">
+        <div class="stat__label">دستورات اخیر</div>
+        <div class="stat__value">@Model.RecentCommands.Count</div>
+        <div class="stat__sub muted">از @Model.TotalCommands در تاریخچه</div>
+    </div>
+
+    <div class="card stat">
+        <div class="stat__label">اهداف پژوهشی</div>
+        <div class="stat__value">@Model.GoalCount</div>
+        <div class="stat__sub muted">ثبت‌شده</div>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card__header">
+        <h2>دستورات اخیر</h2>
+        <a class="btn btn--ghost" asp-page="/Commands">نمایش همه</a>
+    </div>
+    <div class="cmd-list" id="recentCommands">
+        @if (Model.RecentCommands.Count == 0)
+        {
+            <div class="muted empty">هنوز دستوری ثبت نشده است.</div>
+        }
+        else
+        {
+            @foreach (var cmd in Model.RecentCommands)
+            {
+                <div class="cmd-row" data-id="@cmd.Id">
+                    <span class="badge badge--@(cmd.Status.ToString().ToLower())">@cmd.Status</span>
+                    <code class="cmd-row__text">@cmd.Text</code>
+                    <span class="muted cmd-row__time">@cmd.QueuedAt.ToString("HH:mm:ss")</span>
+                </div>
+            }
+        }
+    </div>
+</section>
+
+<section class="card">
+    <div class="card__header">
+        <h2>ماژول‌های بارگذاری‌شده</h2>
+    </div>
+    <ul class="modules">
+        @foreach (var m in Model.Modules)
+        {
+            <li class="module-tag">@m.Name</li>
+        }
+    </ul>
+</section>

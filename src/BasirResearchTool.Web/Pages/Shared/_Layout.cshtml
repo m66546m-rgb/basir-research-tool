@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — ابزار پژوهشی بصیر</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <!-- کلاینت SignalR — از CDN بارگذاری می‌شود. در صورت نیاز به آفلاین، فایل را
+         از node_modules/@microsoft/signalr/dist/browser/signalr.js کپی و در wwwroot/js/signalr/ بگذارید. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"
+            crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar__inner">
+            <a class="brand" href="/">ابزار پژوهشی <span>بصیر</span></a>
+            <nav class="nav">
+                <a class="nav__link" asp-page="/Index">داشبورد</a>
+                <a class="nav__link" asp-page="/Connect">اتصال</a>
+                <a class="nav__link" asp-page="/Goals">اهداف</a>
+                <a class="nav__link" asp-page="/Commands">دستورات</a>
+            </nav>
+            <div class="status-pill" id="globalStatus" title="وضعیت اتصال سیستم">
+                <span class="dot" id="globalDot"></span>
+                <span id="globalLabel">بررسی…</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <span>ابزار پژوهشی بصیر — پل دوسویه‌ی اجرای دستورات · ASP.NET Core 8 + SignalR</span>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

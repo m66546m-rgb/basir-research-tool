@@ -1,0 +1,31 @@
+@page
+@model BasirResearchTool.Web.Pages.ConnectModel
+@{
+    ViewData["Title"] = "اتصال به سیستم";
+}
+
+<section class="hero">
+    <h1>دکمه‌ی اتصال به سیستم</h1>
+    <p class="muted">با کلیک روی دکمه، این کلاینت در نقش «سیستم» به پل متصل می‌شود و دستورات از صف
+        روی آن اجرا خواهد شد (در حالت شبیه‌سازی، فقط خروجی ساختگی تولید می‌کند).</p>
+</section>
+
+<section class="card connect-card">
+    <div class="connect-card__status">
+        <span class="dot" id="connectDot"></span>
+        <span id="connectText">وضعت: بررسی…</span>
+    </div>
+
+    <div class="form-row">
+        <label for="labelInput">برچسب اختیاری برای این سیستم</label>
+        <input id="labelInput" type="text" placeholder="مثلاً: ماشین-پژوهش-۱" />
+    </div>
+
+    <button class="btn btn--primary" id="connectBtn" type="button">اتصال به سیستم</button>
+    <button class="btn btn--ghost" id="disconnectBtn" type="button" disabled>قطع اتصال</button>
+
+    <p class="muted small">
+        پس از اتصال، می‌توانید از صفحه‌ی <a asp-page="/Commands">دستورات</a> دستور ارسال کنید و
+        نتیجه را همزمان در داشبورد ببینید.
+    </p>
+</section>

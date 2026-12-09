@@ -1,0 +1,61 @@
+@page
+@model BasirResearchTool.Web.Pages.GoalsModel
+@{
+    ViewData["Title"] = "مشخص کردن هدف";
+}
+
+<section class="hero">
+    <h1>مشخص کردن هدف پژوهشی</h1>
+    <p class="muted">هدف‌های پژوهشی ثبت می‌شوند تا دستورات بتوانند به آن‌ها مرتبط شوند و پیشرفت دیده شود.</p>
+</section>
+
+<section class="card">
+    <div class="card__header"><h2>هدف جدید</h2></div>
+    <form method="post" class="form">
+        <div class="form-row">
+            <label asp-for="Input.Title">عنوان هدف</label>
+            <input asp-for="Input.Title" type="text" required placeholder="مثلاً: بررسی داده‌های سنسور A" />
+        </div>
+        <div class="form-row">
+            <label asp-for="Input.Description">توضیحات (اختیاری)</label>
+            <textarea asp-for="Input.Description" rows="3" placeholder="جزئیات بیشتر…"></textarea>
+        </div>
+        <button class="btn btn--primary" type="submit">ثبت هدف</button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="notice">@Model.Message</div>
+    }
+</section>
+
+<section class="card">
+    <div class="card__header"><h2>هدف‌های ثبت‌شده</h2></div>
+    @if (Model.Goals.Count == 0)
+    {
+        <div class="muted empty">هنوز هدفی ثبت نشده است.</div>
+    }
+    else
+    {
+        <ul class="goal-list">
+            @foreach (var g in Model.Goals)
+            {
+                <li class="goal-row" data-id="@g.Id">
+                    <div class="goal-row__main">
+                        <span class="goal-title">@g.Title</span>
+                        @if (!string.IsNullOrEmpty(g.Description))
+                        {
+                            <span class="muted small">@g.Description</span>
+                        }
+                    </div>
+                    <div class="goal-row__meta">
+                        <span class="badge @(g.Completed ? "badge--green" : "badge--amber")">
+                            @(g.Completed ? "تکمیل" : "در حال")
+                        </span>
+                        <span class="muted small">@g.CreatedAt.ToString("yyyy/MM/dd HH:mm")</span>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</section>
