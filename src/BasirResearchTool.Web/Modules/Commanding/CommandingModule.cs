@@ -29,7 +29,10 @@ public sealed class CommandingModule : IModule
         services.AddSingleton<ICommandQueue>(sp => sp.GetRequiredService<CommandQueue>());
 
         services.AddSingleton<CommandExecutor>();
-        // AddHostedService از TryAddEnumerable استفاده می‌کند؛ ثبت مجدد در Program.cs بی‌اثر است.
+        // AddHostedService<T> در واقع AddTransient<IHostedService, T> را فراخوانی می‌کند و
+        // غیر Idempotent است؛ بنابراین این ثبت باید فقط در همین ماژول وجود داشته باشد
+        // (اصل مالکیت ماژولار) و در Program.cs یا ماژول‌های دیگر تکرار نشود تا
+        // دو نمونه‌ی پردازشگر پس‌زمینه همزمان اجرا نشوند.
         services.AddHostedService<CommandQueueProcessor>();
     }
 }
