@@ -13,6 +13,11 @@
   - مسیر «..» (traversal) ممنوع.
 - `POST /api/command`: اعتبارسنجی ورودی (متن خالی → ۴۰۰ با پیام فارسی، سقف ۲۰۰۰ نویسه) به‌جای exception خام ۵۰۰.
 - `Connect.cshtml`: اصلاح غلط املایی «وضعت» → «وضعیت».
+- **کامپایل (کشف‌شده توسط CI):**
+  - `IModule.cs` + Core: افزودن `Microsoft.Extensions.DependencyInjection.Abstractions` و using مربوط (CS0246).
+  - `ConnectionManager.cs`: رفع ابهام نام `ConnectionInfo` با using alias (CS0104).
+  - `Program.cs`: حذف فراخوانی نامعتبر `builder.Logging.LogInformation` (CS1929).
+  - `_Layout.cshtml`: escape کردن `@microsoft` در کامنت HTML به `@@microsoft` (CS0103 — Razor داخل کامنت هم `@` را expression می‌گیرد).
 
 ### Added
 - **CI**: `.github/workflows/ci.yml` — build و publish دات‌نت روی هر push/PR (تأیید کامپایل بدون نیاز به SDK محلی).
