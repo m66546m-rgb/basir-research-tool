@@ -21,11 +21,7 @@ builder.Services.AddSingleton<IEventBus, InProcessEventBus>();
 
 // --- کشف و بارگذاری خودکار ماژول‌ها (معماری ماژولار مستقل) ---
 // ترتیب: ابتدا RealTime، سپس Connection، Commanding، Goals
-var loadedModules = builder.Services.AddModules(typeof(Program).Assembly);
-foreach (var m in loadedModules)
-{
-    builder.Logging.LogInformation("[Module] Loaded: {Name}", m.Name);
-}
+builder.Services.AddModules(typeof(Program).Assembly);
 
 var app = builder.Build();
 
