@@ -1,5 +1,7 @@
 using System.Collections.Concurrent;
 using BasirResearchTool.Web.Modules.Connection.Models;
+// رفع ابهام نام: ConnectionInfo هم در ماژول ما هست هم در Microsoft.AspNetCore.Http
+using ConnectionInfo = BasirResearchTool.Web.Modules.Connection.Models.ConnectionInfo;
 
 namespace BasirResearchTool.Web.Modules.Connection.Services;
 
