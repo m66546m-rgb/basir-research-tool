@@ -53,7 +53,13 @@ app.MapPost("/api/command", async (CommandQueue queue,
                                    SubmitCommandRequest req,
                                    System.Threading.CancellationToken ct) =>
 {
-    var id = queue.Enqueue(req.Text, BasirResearchTool.Web.Modules.Commanding.Models.CommandSource.Chat, req.GoalId);
+    // اعتبارسنجی ورودی: متن خالی/نامعتبر → 400 (نه 500 با exception خام)
+    if (req is null || string.IsNullOrWhiteSpace(req.Text))
+        return Results.BadRequest(new { error = "متن دستور (text) الزامی است." });
+    if (req.Text.Length > 2000)
+        return Results.BadRequest(new { error = "متن دستور بیش از حد طولانی است (حداکثر ۲۰۰۰ نویسه)." });
+
+    var id = queue.Enqueue(req.Text.Trim(), BasirResearchTool.Web.Modules.Commanding.Models.CommandSource.Chat, req.GoalId);
     return Results.Ok(new { id });
 });
 
