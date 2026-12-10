@@ -105,6 +105,44 @@ public sealed class CommandExecutor
             return;
         }
 
+        // ── امنیت: بررسی کل رشته‌ی دستور، نه فقط توکن اول ──
+        // نویسه‌های خطرناک پوسته ممنوع: زنجیره (;) — pipe (|) — اجرای پس‌زمینه (&) —
+        // جایگزینی فرمان ($ و ` ) — گروه‌بندی ( ) — تغییر مسیر (< >) — چندخطی.
+        // بدون این بررسی، «echo x; rm -rf ~» از فیلترِ فقط-توکن-اول رد می‌شد!
+        var forbidden = new[] { ';', '&', '|', '`', '$', '(', ')', '<', '>', '\n', '\r' };
+        var badChar = item.Text.FirstOrDefault(c => forbidden.Contains(c));
+        if (badChar != default)
+        {
+            item.Status = CommandStatus.Failed;
+            item.Error = $"نویسه‌ی ممنوع در دستور: '{badChar}'. زنجیره/جایگزینی/تغییرمسیر پوسته مجاز نیست.";
+            item.FinishedAt = DateTimeOffset.UtcNow;
+            _logger.LogWarning("Rejected (shell metachar): {Char} (cmd={Text})", badChar, item.Text);
+            return;
+        }
+
+        // بلوک سخت: دستورات مخرب حتی اگر توکن اولشان در AllowList باشد (دستی/تنظیم‌شده اشتباه).
+        var hardBlocked = new[]
+        {
+            "rm", "mkfs", "dd", "shutdown", "reboot", "halt", "poweroff",
+            "format", "del", "rd", "rmdir", "mv", "cp", "chmod", "chown", "kill", "killall"
+        };
+        if (hardBlocked.Contains(firstToken, StringComparer.OrdinalIgnoreCase))
+        {
+            item.Status = CommandStatus.Failed;
+            item.Error = $"دستور '{firstToken}' به‌صورت سخت مسدود شده است (امنیت).";
+            item.FinishedAt = DateTimeOffset.UtcNow;
+            _logger.LogWarning("Rejected (hard-blocked): {Token} (cmd={Text})", firstToken, item.Text);
+            return;
+        }
+        // مسیرهای والد (traversal) ممنوع.
+        if (item.Text.Contains(".."))
+        {
+            item.Status = CommandStatus.Failed;
+            item.Error = "مسیر «..» در دستور مجاز نیست.";
+            item.FinishedAt = DateTimeOffset.UtcNow;
+            return;
+        }
+
         using var proc = new Process();
         proc.StartInfo = new ProcessStartInfo
         {
